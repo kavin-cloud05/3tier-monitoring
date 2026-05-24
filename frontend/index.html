@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>3-Tier App | Kavin</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 { color: #00d4aa; }
+    button {
+      background: #00d4aa;
+      color: black;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #00d4aa;
+    }
+  </style>
+</head>
+<body>
+  <h1>3-Tier Application</h1>
+  <p>Built by Kavin | AWS + DevOps Project</p>
+  <p>Stack: Flask + MySQL + Nginx + Prometheus + Grafana</p>
+  <button onclick="testBackend()">Test Backend API</button>
+  <div id="result"></div>
+
+  <script>
+    function testBackend() {
+      fetch('http://' + window.location.hostname + ':5000/')
+        .then(r => r.json())
+        .then(d => {
+          document.getElementById('result').innerText
+            = 'Backend says: ' + d.message;
+        })
+        .catch(e => {
+          document.getElementById('result').innerText
+            = 'Error connecting to backend';
+        });
+    }
+  </script>
+</body>
+</html>
